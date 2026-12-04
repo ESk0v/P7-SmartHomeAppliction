@@ -25,6 +25,7 @@ public static class ServiceCollectionExtensions
             var pythonUrl = config["ForecastingApiUrl"] ?? "https://elpriser.org";
             client.BaseAddress = new Uri(pythonUrl);
         });
+        services.AddScoped<IPlanReevaluationService, PlanReevaluationService>();
 
         //REPOSITORIES
         services.AddScoped<IElectricityPriceRepository, ElectricityPriceRepository>();
@@ -34,6 +35,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IDeviceRepository, DeviceRepository>();
         services.AddScoped<IHistoryRepository, HistoryRepository>();
         services.AddScoped<IForecastingRepository, ForecastingRepository>();
+        services.AddScoped<IPlanReevaluationRepository, PlanReevaluationRepository>();
 
 
         //HANGFIRE
