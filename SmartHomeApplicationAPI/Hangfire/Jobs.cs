@@ -39,5 +39,12 @@ public static class Jobs
             service => service.RunDailyForecastJobAsync(),
             "0 14 * * *",
             options);
+
+        // Rerun plans
+        RecurringJob.AddOrUpdate<IPlanReevaluationService>(
+            "daily-plan-reevaluation",
+            service => service.ReevaluateTomorrowPlansAsync(),
+            "30 14 * * *",
+            options);
     }
 }
