@@ -22,7 +22,7 @@ public class ForecastingService : IForecastingService
 
         var targetDate = DateTime.UtcNow.Date.AddDays(2);
 
-        var url = $"/api/forecast?area={priceArea}&mode=spot_inkl";
+        var url = $"/api/forecast?area={priceArea}&mode=spot_ex";
         var response = await _httpClient.GetAsync(url);
         response.EnsureSuccessStatusCode();
 
