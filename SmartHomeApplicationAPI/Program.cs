@@ -109,10 +109,19 @@ var app = builder.Build();
 
 app.UseCors("AllowBlazor");
 
+var enableHangfireDashboard =
+    builder.Configuration.GetValue<bool>("Hangfire:EnableDashboard");
+
+if (app.Environment.IsDevelopment() || enableHangfireDashboard)
+{
+    app.UseHangfireDashboard("/hangfire", new DashboardOptions
+    {
+        Authorization = new[] { new LocalRequestsOnlyAuthorizationFilter() }
+    });
+}
+
 if (app.Environment.IsDevelopment())
 {
-    app.UseHangfireDashboard("/hangfire");
-
     app.UseSwagger();
     app.UseSwaggerUI();
 }
